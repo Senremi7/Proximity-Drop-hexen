@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Proximity Drop · Phainon Orb Strategy Guide</title>
+<style>
+  :root{
+    --bg:#0b0f17; --card:#141a24; --card2:#10151e; --line:#253040; --txt:#e9eef6; --sub:#93a1b5;
+    --accent:#7c5cff; --accent2:#b39dff; --gold:#ffcc66; --green:#4ade80; --red:#f87171; --blue:#60a5fa;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{background:radial-gradient(1100px 700px at 15% -10%, #1a2233 0%, #0b0f17 55%) fixed;color:var(--txt);font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;line-height:1.6}
+  a{color:var(--accent2)}
+  .wrap{max-width:880px;margin:0 auto;padding:28px 18px 70px}
+  .pd-nav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 24px}
+  .pd-nav a{color:#cbd5e1;text-decoration:none;font-size:13px;font-weight:600;padding:7px 11px;border:1px solid rgba(148,163,184,.28);border-radius:999px;background:rgba(15,23,42,.55);transition:.15s}
+  .pd-nav a:hover{color:#fff;border-color:var(--accent)}
+  .pd-nav a.active{color:#fff;border-color:var(--accent);background:rgba(124,92,255,.18)}
+  .eyebrow{color:var(--gold);font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;margin-bottom:8px}
+  h1{font-size:clamp(30px,5vw,44px);line-height:1.1;margin:0 0 10px;letter-spacing:-.02em}
+  .lede{color:var(--sub);font-size:16px;max-width:680px;margin:0 0 24px}
+  h2{font-size:21px;margin:34px 0 12px;letter-spacing:-.01em}
+  h3{font-size:15.5px;margin:20px 0 8px}
+  p{color:var(--sub);font-size:14.5px;margin:10px 0}
+  p b, li b{color:var(--txt)}
+  ul,ol{color:var(--sub);font-size:14.5px;padding-left:22px}
+  li{margin:6px 0}
+  .panel{background:linear-gradient(180deg,var(--card) 0%,var(--card2) 100%);border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin:14px 0;box-shadow:0 8px 30px rgba(0,0,0,.2)}
+  .callout{border-left:3px solid var(--accent);padding:12px 16px;background:rgba(124,92,255,.08);border-radius:0 12px 12px 0;color:var(--sub);font-size:14px;margin:14px 0}
+  .callout b{color:var(--txt)}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .mini{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:13px 14px;font-size:13.5px;color:var(--sub)}
+  .mini b{display:block;color:var(--txt);margin-bottom:2px}
+  table{width:100%;border-collapse:collapse;margin:12px 0;font-size:13.5px}
+  th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line)}
+  th{color:var(--sub);font-size:11.5px;text-transform:uppercase;letter-spacing:.07em;font-weight:700}
+  td{color:var(--txt)}
+  td.sub{color:var(--sub)}
+  tr:last-child td{border-bottom:none}
+  .good{color:var(--green);font-weight:700}
+  .warn{color:var(--gold);font-weight:700}
+  .bad{color:var(--red);font-weight:700}
+  .btn{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:700;font-size:14px;padding:11px 16px;border-radius:11px;border:1px solid var(--line);color:var(--txt);background:#1a2230;transition:.15s;margin-top:6px}
+  .btn:hover{border-color:var(--accent);color:#fff}
+  .btn.primary{background:linear-gradient(135deg,var(--accent),#5b8cff);border-color:transparent;color:#fff}
+  footer{margin-top:40px;padding-top:16px;border-top:1px solid var(--line);color:var(--sub);font-size:12.5px}
+  @media (max-width:700px){.grid{grid-template-columns:1fr}.pd-nav a{font-size:12px;padding:6px 9px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="pd-nav">
+    <a href="index.html">Proximity Drop</a>
+    <a href="helper.html">Orb helper</a>
+    <a href="bot.html">Bot generator</a>
+    <a href="guide.html" class="active">Guide</a>
+  </nav>
+
+  <div class="eyebrow">The short, measured version</div>
+  <h1>Phainon Orb Strategy Guide</h1>
+  <p class="lede">Everything worth knowing about Proximity Drop with the Phainon orb, in one page. The numbers come from 10,000–20,000 simulated games per policy, a notepad model that reproduces the community guide's averages, and every real transcript we could check.</p>
+
+  <h2>1. How the game works</h2>
+  <div class="panel">
+    <ul>
+      <li>A random window of <b>400–600 numbers</b> is chosen inside 1–1000. The secret is uniform inside that window.</li>
+      <li>You get <b>5 tries</b> (3 minutes). Only your <b>last guess</b> decides the cards.</li>
+      <li>Hints 1–4 say HIGHER or LOWER; <b>exactly one</b> of those four directions is a lie. Hints 5 and 6 are truthful.</li>
+      <li>About half the replies add a gap word: <b>"by a bit"</b> = distance ≤ 50, <b>"by a lot"</b> = distance ≥ 51. The gap word is <b>never</b> the lie.</li>
+      <li><b>Phainon orb:</b> if your 5th guess is within 100 (inclusive) of the secret, you get a 6th attempt. The 6th guess is the scored one; if the 5th misses that radius, the game ends and the 5th is scored.</li>
+      <li><b>Tier</b> = floor(|scored guess − secret| ÷ 6). Lower is better.</li>
+    </ul>
+  </div>
+
+  <h3>What a tier is worth</h3>
+  <table>
+    <thead><tr><th>Tier</th><th>Numbers off</th><th>All 3 cards stay 5★ (500-wide window)</th></tr></thead>
+    <tbody>
+      <tr><td>0</td><td>0–5</td><td class="good">100%</td></tr>
+      <tr><td>1</td><td>6–11</td><td>81%</td></tr>
+      <tr><td>2</td><td>12–17</td><td>64%</td></tr>
+      <tr><td>3</td><td>18–23</td><td>52%</td></tr>
+      <tr><td>4</td><td>24–29</td><td>41%</td></tr>
+      <tr><td>5</td><td>30–35</td><td>32%</td></tr>
+      <tr><td>6</td><td>36–41</td><td>26%</td></tr>
+      <tr><td>7</td><td>42–47</td><td class="bad">forced 4★</td></tr>
+      <tr><td>8+</td><td>48+</td><td class="bad">forced 4★</td></tr>
+    </tbody>
+  </table>
+  <p>Reveal costs: 40% Fortune after hint 1 = 4 tiers, 30% = 3 tiers, 20% = 2 tiers, <b>10% after hint 4 = 1 tier</b>. Tighnari cuts the first reveal to 10%. Eula widens each tier's numbers from 6 to 8; Cyno shrinks the window to 300–500.</p>
+
+  <h2>2. The notepad method</h2>
+  <div class="panel">
+    <p style="margin-top:0">Track four lines — "hint 1 was the lie", "hint 2 was the lie", "hint 3 was the lie", "hint 4 was the lie". After each hint:</p>
+    <ol>
+      <li>For the line where the hint just seen is the lie, <b>reverse the direction</b>. Every other surviving line keeps the stated direction.</li>
+      <li>Apply the gap word from the reply to <b>every</b> line (it is always true).</li>
+      <li>Each surviving line represents every secret consistent with it, equally weighted.</li>
+    </ol>
+    <p>If only one line survives, the lie has been found and every other hint is true from then on. When you have fewer than five numbers for each position, or when you play the Helper, the "four lines" become a weight table over all 1,000 numbers.</p>
+  </div>
+
+  <h2>3. Choosing guesses</h2>
+  <div class="grid">
+    <div class="mini"><b>Attempt 1 — the center</b>Guess the middle of the window. It splits the window most evenly before any information exists.</div>
+    <div class="mini"><b>Attempts 2–4 — weighted median</b>Guess the weighted middle of all surviving numbers across all live lie-lines.</div>
+    <div class="mini"><b>Attempt 5 — expected cost</b>Pick the guess minimizing expected tier, treating positions inside the orb radius (within 100) as worth about 0.75 expected tier because the 6th attempt follows.</div>
+    <div class="mini"><b>Attempt 6 — final snipe</b>Pick the guess minimizing expected floor(distance ÷ 6) over the posterior. No more hints after this.</div>
+  </div>
+
+  <div class="callout"><b>Why the center? </b>Measured over 10,000 paired Phainon games with no reveal: center opener averages <b>1.473</b> tiers and gives tier 0 in 46.8% of games. Ladder 1.529 / 42.1%, thirds 1.752 / 43.0%, twin (M, M+1) 1.815 / 39.2%, edge probe 2.689 / 42.4%. The twin opener catches a lie faster in some lines, but its extra probe costs more than it saves on average.</div>
+
+  <h2>4. Fortune and the Reveal button</h2>
+  <p>Fortune is never spent unless you press Reveal. After hint 4 the Reveal tells you whether hint 4 was the lie, and costs 10% Fortune = <b>+1 tier</b>. That means:</p>
+  <ul>
+    <li>If you only care about <b>tier 0</b>, never reveal — any reveal makes tier 0 impossible.</li>
+    <li>Paying whenever the state is ambiguous ("conditional reveal") resolves a lot of branches but kills tier 0: tier-0 rate drops to about 25%.</li>
+    <li>The <b>Smart EV</b> rule compares the expected tier of skipping vs paying (including the +1) and reveals only when paying strictly wins. It keeps tier 0 at 45.4% and improves the average.</li>
+  </ul>
+  <table>
+    <thead><tr><th>Center policy</th><th>Mean tier</th><th>Tier 0</th><th>Tier 1</th><th>Tier ≤ 1</th><th>Reveal rate</th></tr></thead>
+    <tbody>
+      <tr><td>Never reveal</td><td>1.473</td><td>46.8%</td><td>25.9%</td><td>72.7%</td><td>0%</td></tr>
+      <tr><td>Reveal whenever ambiguous</td><td>1.312</td><td>25.4%</td><td>46.0%</td><td>71.4%</td><td>56.0%</td></tr>
+      <tr><td><b>Smart EV (helper default)</b></td><td class="good">1.171</td><td>45.4%</td><td>27.8%</td><td class="good">73.2%</td><td>7.6%</td></tr>
+    </tbody>
+  </table>
+  <p>Twin opener with Smart EV: mean 1.237, tier 0 36.9%, tier ≤ 1 65.9%, reveal rate 14.2% — still behind the center on every line.</p>
+
+  <h2>5. Opening tricks — and why they lose</h2>
+  <ul>
+    <li><b>Thirds</b> (two guesses a third apart): tidy case analysis, but 1.752 avg vs 1.473 for center.</li>
+    <li><b>Twin guess</b> (M, M+1): if the hints disagree, the lie is caught immediately and hints 3–6 are true. The price is a near-useless second guess in the other branches.</li>
+    <li><b>Edge probe</b> (guess the lowest number): LOWER proves the lie is used, but HIGHER barely narrows anything — 2.689 avg.</li>
+    <li><b>By-a-lot ladder</b>: jump 51 in the stated direction. Decent (1.529) but still behind the center.</li>
+  </ul>
+
+  <h2>6. Other orbs at a glance</h2>
+  <table>
+    <thead><tr><th>Orb</th><th>Effect</th><th>Status in this toolkit</th></tr></thead>
+    <tbody>
+      <tr><td>Phainon</td><td>6th attempt when the 5th guess is within 100</td><td class="good">Implemented</td></tr>
+      <tr><td>Tighnari</td><td>First hint costs 10% Fortune instead of 40%</td><td class="sub">Not yet</td></tr>
+      <tr><td>Cyno</td><td>Window is 300–500 numbers instead of 400–600</td><td class="sub">Not yet</td></tr>
+      <tr><td>Eula</td><td>Each tier is 8 numbers wide instead of 6</td><td class="sub">Not yet</td></tr>
+    </tbody>
+  </table>
+
+  <h2>7. Confidence</h2>
+  <ul>
+    <li>All 14 real windowed transcripts checked fit the "exactly one lie in hints 1–4 + truthful gap" model; the earlier 26 unwindowed transcripts fit it too.</li>
+    <li>The simulated opening ranking matches the community guide's simulation averages within 0.1–0.2 tiers.</li>
+    <li>Reveal semantics, the Phainon 6th attempt and strict crossing boundaries are all encoded in the helper and the practice bot; the two are tested against each other.</li>
+  </ul>
+
+  <a class="btn primary" href="helper.html">Open the Orb Helper →</a>
+  <a class="btn" href="bot.html">Practise with the Bot Generator</a>
+
+  <footer>Proximity Drop · Phainon orb · full research notes live in <code>research/proximity-drop-notes.md</code> of the project repository.</footer>
+</div>
+</body>
+</html>

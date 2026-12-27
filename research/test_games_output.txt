@@ -1,0 +1,73 @@
+﻿RANDOM TEST GAMES � recommended policy (center, median, expected-cost G5, median G6), no reveal
+Verify per game: (a) gap word matches real distance, (b) exactly one LIE among hints 1-4,
+(c) every other direction truthful, (d) hint 5 truthful, (e) orb rule, (f) final tier.
+
+--- GAME 1 ---
+W 364-867 (W=504) | secret 820 | lie hint 1 | orb=YES | tier=1
+  G1 615 -> LOWER | dist=205 [LIE: truth is HIGHER] gap_ok=True
+  G2 531 -> HIGHER by a lot | dist=289 [true] gap_ok=True
+  G3 650 -> HIGHER | dist=170 [true] gap_ok=True
+  G4 742 -> HIGHER | dist=78 [true] gap_ok=True
+  G5 805 -> HIGHER by a bit | dist=15 [true, hint 5] gap_ok=True
+     -> |G5-s| <= 100: Phainon grants attempt 6
+  G6 830 -> LOWER by a bit | dist=10 [hint 6, truth] gap_ok=True
+     -> final tier = 10//6 = 1
+  independent validator: OK (consistent lie positions: [1])
+
+--- GAME 2 ---
+W 255-701 (W=447) | secret 368 | lie hint 4 | orb=YES | tier=1
+  G1 478 -> LOWER | dist=110 [true] gap_ok=True
+  G2 403 -> LOWER by a bit | dist=35 [true] gap_ok=True
+  G3 390 -> LOWER | dist=22 [true] gap_ok=True
+  G4 377 -> HIGHER | dist=9 [LIE: truth is LOWER] gap_ok=True
+  G5 370 -> LOWER | dist=2 [true, hint 5] gap_ok=True
+     -> |G5-s| <= 100: Phainon grants attempt 6
+  G6 361 -> HIGHER | dist=7 [hint 6, truth] gap_ok=True
+     -> final tier = 7//6 = 1
+  independent validator: OK (consistent lie positions: [4])
+
+--- GAME 3 ---
+W 442-966 (W=525) | secret 743 | lie hint 1 | orb=NO | tier=0
+  G1 704 -> LOWER by a bit | dist=39 [LIE: truth is HIGHER] gap_ok=True
+  G2 687 -> HIGHER by a lot | dist=56 [true] gap_ok=True
+  G3 746 -> LOWER by a bit | dist=3 [true] gap_ok=True
+  G4 741 -> HIGHER | dist=2 [true] gap_ok=True
+  G5 743 -> EXACT secret 743 (tier 0)
+  independent validator: OK (consistent lie positions: [1])
+
+--- GAME 4 ---
+W 408-821 (W=414) | secret 774 | lie hint 2 | orb=YES | tier=3
+  G1 614 -> HIGHER by a lot | dist=160 [true] gap_ok=True
+  G2 717 -> LOWER by a lot | dist=57 [LIE: truth is HIGHER] gap_ok=True
+  G3 514 -> HIGHER | dist=260 [true] gap_ok=True
+  G4 769 -> HIGHER | dist=5 [true] gap_ok=True
+  G5 765 -> HIGHER | dist=9 [true, hint 5] gap_ok=True
+     -> |G5-s| <= 100: Phainon grants attempt 6
+  G6 795 -> LOWER by a bit | dist=21 [hint 6, truth] gap_ok=True
+     -> final tier = 21//6 = 3
+  independent validator: OK (consistent lie positions: [2])
+
+--- GAME 5 ---
+W 123-653 (W=531) | secret 597 | lie hint 2 | orb=YES | tier=0
+  G1 388 -> HIGHER | dist=209 [true] gap_ok=True
+  G2 477 -> LOWER | dist=120 [LIE: truth is HIGHER] gap_ok=True
+  G3 410 -> HIGHER by a lot | dist=187 [true] gap_ok=True
+  G4 557 -> HIGHER by a bit | dist=40 [true] gap_ok=True
+  G5 582 -> HIGHER by a bit | dist=15 [true, hint 5] gap_ok=True
+     -> |G5-s| <= 100: Phainon grants attempt 6
+  G6 595 -> HIGHER by a bit | dist=2 [hint 6, truth] gap_ok=True
+     -> final tier = 2//6 = 0
+  independent validator: OK (consistent lie positions: [2])
+
+--- GAME 6 ---
+W 53-650 (W=598) | secret 244 | lie hint 2 | orb=YES | tier=1
+  G1 351 -> LOWER | dist=107 [true] gap_ok=True
+  G2 251 -> HIGHER | dist=7 [LIE: truth is LOWER] gap_ok=True
+  G3 326 -> LOWER | dist=82 [true] gap_ok=True
+  G4 200 -> HIGHER by a bit | dist=44 [true] gap_ok=True
+  G5 225 -> HIGHER by a bit | dist=19 [true, hint 5] gap_ok=True
+     -> |G5-s| <= 100: Phainon grants attempt 6
+  G6 238 -> HIGHER | dist=6 [hint 6, truth] gap_ok=True
+     -> final tier = 6//6 = 1
+  independent validator: OK (consistent lie positions: [2])
+

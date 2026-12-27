@@ -1,0 +1,31 @@
+# The Android Studio project in this folder is local-only.
+# Only the website (docs/), research, tools, tests and README are pushed to GitHub.
+/app/
+/gradle/
+/.gradle/
+/.idea/
+/build/
+/captures/
+/build.gradle.kts
+/settings.gradle.kts
+/gradle.properties
+/gradlew
+/gradlew.bat
+local.properties
+*.iml
+.externalNativeBuild
+.cxx
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Local bot state (regenerated when you start a game)
+tools/live_game.json
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+.vs/

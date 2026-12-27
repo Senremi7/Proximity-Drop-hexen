@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Proximity Drop · Phainon Orb Helper</title>
+<style>
+  :root{
+    --bg:#0d1117; --card:#161b22; --card2:#1b222c; --line:#2a3341;
+    --txt:#e6edf3; --sub:#93a1b1; --accent:#7c5cff; --accent2:#b39dff;
+    --gold:#ffcc66; --green:#4ade80; --red:#f87171; --blue:#60a5fa;
+    --radius:14px;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:radial-gradient(1100px 700px at 15% -10%, #1a2233 0%, #0d1117 55%) fixed;
+    color:var(--txt);
+    font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+    line-height:1.5;
+  }
+  .wrap{max-width:860px;margin:0 auto;padding:26px 16px 70px}
+  header{margin-bottom:18px}
+  header h1{margin:0 0 4px;font-size:26px;letter-spacing:.2px}
+  header h1 span{color:var(--gold)}
+  header .sub{margin:0;color:var(--sub);font-size:13.5px}
+  .card{background:linear-gradient(180deg,var(--card) 0%,#141a22 100%);border:1px solid var(--line);
+        border-radius:var(--radius);padding:18px 18px 16px;margin-bottom:14px;box-shadow:0 8px 30px rgba(0,0,0,.25)}
+  .card h2{margin:0 0 10px;font-size:15px;text-transform:uppercase;letter-spacing:1.2px;color:var(--accent2)}
+  .card h3{margin:0 0 8px;font-size:15px}
+  .row{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end}
+  label{display:flex;flex-direction:column;gap:4px;font-size:12.5px;color:var(--sub)}
+  input[type=number],input[type=text],select{
+    background:#0e131a;border:1px solid var(--line);border-radius:9px;color:var(--txt);
+    padding:9px 10px;font-size:16px;font-weight:600;width:120px;outline:none
+  }
+  #openerSel{width:auto}
+  input[type=number]:focus,select:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(124,92,255,.18)}
+  button{font:inherit;cursor:pointer;border-radius:10px;border:1px solid var(--line);
+         background:#1c2430;color:var(--txt);padding:10px 14px;font-weight:600;transition:.12s}
+  button:hover{filter:brightness(1.15)}
+  button.primary{background:linear-gradient(180deg,#8a6bff,#6b4bf0);border-color:#8f77ff;color:#fff}
+  button.ghost{background:transparent;color:var(--sub)}
+  .hidden{display:none !important}
+  .hint,.tiny{color:var(--sub);font-size:12.5px;margin:8px 0 0}
+  .err{color:var(--red);font-size:13px;min-height:18px;margin:8px 0 0}
+  .ok{color:var(--green)}
+
+  /* guess display */
+  .guessbox{text-align:center;padding:10px 6px 14px;border-bottom:1px dashed var(--line);margin-bottom:14px}
+  .glabel{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--sub)}
+  .gnum{font-size:64px;font-weight:800;line-height:1.05;color:var(--gold);letter-spacing:1px;
+        text-shadow:0 0 30px rgba(255,204,102,.18)}
+  .gwhy{color:var(--sub);font-size:12.5px;margin-top:2px}
+  .editline{margin-top:10px;display:flex;justify-content:center;align-items:center;gap:8px;flex-wrap:wrap}
+  .editline label{flex-direction:row;align-items:center;gap:6px}
+  .editline input{width:100px;font-size:14px;padding:6px 8px}
+
+  /* segmented control */
+  .seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;margin:0 8px 10px 0;vertical-align:middle}
+  .seg button{border:0;border-radius:0;background:transparent;color:var(--sub);padding:10px 15px}
+  .seg button.active{background:var(--accent);color:#fff}
+  #hintForm h3{margin-bottom:10px}
+  #revealAsk .row{margin-top:10px}
+
+  /* notepad table */
+  .padtable{width:100%;border-collapse:collapse;font-size:13.5px}
+  .padtable th{text-align:left;color:var(--sub);font-weight:600;padding:6px 8px;border-bottom:1px solid var(--line);font-size:12px;letter-spacing:.4px}
+  .padtable td{padding:7px 8px;border-bottom:1px solid #1f2733;vertical-align:top}
+  .padtable tr.dead td{color:#5b6675;text-decoration:line-through}
+  .padtable td:nth-child(2){width:90px;font-variant-numeric:tabular-nums}
+  #padSummary{font-size:12.5px;color:var(--sub);margin-top:10px}
+
+  .tierline{font-size:16px;font-weight:700;min-height:24px;margin-top:10px}
+  .tierline .big{color:var(--gold);font-size:22px}
+  .notes{font-size:12.5px;color:var(--sub)}
+  .notes b{color:#cfd8e3}
+  .notes ul{margin:6px 0 0;padding-left:18px}
+  footer{color:#5f6b7a;font-size:12px;text-align:center;margin-top:18px}
+  @media (max-width:520px){
+    .gnum{font-size:52px}
+    .seg button{padding:9px 11px;font-size:14px}
+    .wrap{padding:18px 10px 60px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+<style>
+.pd-nav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+.pd-nav a{color:#cbd5e1;text-decoration:none;font-size:13px;font-weight:600;padding:7px 11px;border:1px solid rgba(148,163,184,.28);border-radius:999px;background:rgba(15,23,42,.55);transition:.15s}
+.pd-nav a:hover{color:#fff;border-color:#7c5cff}
+.pd-nav a.active{color:#fff;border-color:#7c5cff;background:rgba(124,92,255,.18)}
+@media (max-width:560px){.pd-nav a{font-size:12px;padding:6px 9px}}
+</style>
+<nav class="pd-nav">
+  <a href="index.html">Proximity Drop</a>
+  <a href="helper.html" class="active">Orb helper</a>
+  <a href="bot.html">Bot generator</a>
+  <a href="guide.html">Guide</a>
+</nav>
+  <header>
+    <h1>Phainon <span>Orb</span> Helper</h1>
+    <p class="sub">Proximity Drop · 5 guesses + a 6th when |G5 − secret| ≤ 100 · one direction lie in hints 1–4 · gap word always true</p>
+  </header>
+
+  <section id="setup" class="card">
+    <h2>1 · Enter the window</h2>
+    <div class="row">
+      <label>Low (L) <input id="winL" type="number" min="1" max="1000" placeholder="e.g. 189"></label>
+      <label>High (R) <input id="winR" type="number" min="1" max="1000" placeholder="e.g. 767"></label>
+      <label>Opener
+        <select id="openerSel">
+          <option value="center">Center (best card value)</option>
+          <option value="twin">Twin: M, M+1 (lowest mean tier)</option>
+        </select>
+      </label>
+      <label>Reveal advice
+        <select id="revealModeSel">
+          <option value="ev">Smart: pay only when worth it</option>
+          <option value="cond">Any ambiguity (old rule)</option>
+          <option value="never">Tier-0: never pay</option>
+        </select>
+      </label>
+      <button id="startBtn" class="primary">Start</button>
+    </div>
+    <p class="hint">Copy L and R from “I am thinking of a number between <b>L</b> and <b>R</b>.” Width is normally 400–600; the helper works for any window.</p>
+    <p id="setupErr" class="err"></p>
+  </section>
+
+  <section id="game" class="card hidden">
+    <div class="guessbox">
+      <div class="glabel" id="guessLabel">Guess 1</div>
+      <div class="gnum" id="guessNum">–</div>
+      <div class="gwhy" id="guessWhy"></div>
+      <div class="editline">
+        <label>Actual guess <input id="actualGuess" type="number" min="1" max="1000"></label>
+        <span class="tiny">(edit only if you guessed a different number — the notepad uses this number)</span>
+      </div>
+    </div>
+
+    <div id="hintForm">
+      <h3 id="hintTitle">Bot reply for attempt 1</h3>
+      <div>
+        <div class="seg" id="dirSeg">
+          <button data-v="H" class="active">HIGHER</button>
+          <button data-v="L">LOWER</button>
+        </div>
+        <div class="seg" id="gapSeg">
+          <button data-v="" class="active">no gap word</button>
+          <button data-v="bit">by a bit</button>
+          <button data-v="lot">by a lot</button>
+        </div>
+      </div>
+      <div class="row">
+        <button id="submitHint" class="primary">Submit hint</button>
+        <button id="exactBtn" class="ghost">Exact hit (game over)</button>
+      </div>
+      <p id="hintErr" class="err"></p>
+    </div>
+
+    <div id="revealAsk" class="hidden">
+      <h3>Reveal at hint 4? (10% Fortune = +1 tier)</h3>
+      <p id="revealAdvice" class="hint"></p>
+      <div class="row">
+        <button id="revTruth" class="primary">Reveal said: TRUTH</button>
+        <button id="revLie" class="primary">Reveal said: LIE</button>
+        <button id="revSkip" class="ghost">Skip reveal</button>
+      </div>
+    </div>
+
+    <div id="orbBox" class="hidden">
+      <h3>Did the bot grant attempt 6?</h3>
+      <p class="hint">Phainon: yes only if your 5th guess was within 100 of the secret.</p>
+      <div class="row">
+        <button id="orbYes" class="primary">Yes — attempt 6 granted</button>
+        <button id="orbNo">No — game over</button>
+      </div>
+    </div>
+
+    <div id="overBox" class="hidden">
+      <h3 id="overTitle">Game over</h3>
+      <p id="overSummary" class="hint"></p>
+      <div class="row" id="secretRow">
+        <label>Secret (optional) <input id="secretIn" type="number" min="1" max="1000"></label>
+        <button id="tierBtn" class="primary">Show tier</button>
+      </div>
+      <p id="tierErr" class="err"></p>
+      <p id="tierOut" class="tierline"></p>
+      <div class="row">
+        <button id="resetBtn" class="ghost">New game</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="padCard" class="card hidden">
+    <h2>Notepad</h2>
+    <div id="pad"></div>
+    <p id="padSummary"></p>
+  </section>
+
+  <section class="card notes">
+    <h2>How it thinks</h2>
+    <ul>
+      <li><b>Notepad:</b> 4 hypotheses — “the lie was hint 1/2/3/4”. Every number in the window starts possible under each hypothesis. On hint <i>k</i> (1–4), the hypothesis <i>j = k</i> takes the <b>opposite</b> direction of the word; the other three take the word as-is. The gap word (<b>by a bit</b> ≤ 50, <b>by a lot</b> ≥ 51) applies to every hypothesis and is never a lie.</li>
+      <li><b>Opener:</b> Center = (L+R)/2. Twin = M then M+1 (the second guess is the first + 1, a lie detector). After the opener, G2–G4 are the weighted median of the notepad (the number where half the total hypothesis-weight is below and half above).</li>
+      <li><b>G5:</b> expected-cost pick — values within 100 of the guess count as ~0.75 tier (the 6th try is granted and hint 5 is truthful), values farther pay <code>floor(distance / 6)</code>, all averaged over the current notepad. This is the anti-catastrophe pick.</li>
+      <li><b>Hint 5</b> is truthful; <b>G6</b> is the weighted minimizer of expected final tier over the updated notepad.</li>
+      <li><b>Reveal at hint 4 — always optional, and it is a player decision.</b> The bot only spends Fortune if you press Reveal; it costs 10% = <b>+1 tier</b>, so any reveal rules out tier 0. The helper pauses after hint 4 and shows a suggestion. <b>Smart (default):</b> it computes expected tier if you skip vs if you reveal (the latter includes the +1), using the same within-100 = 0.75 shortcut as G5, and suggests reveal only when the information is worth the tier. It usually skips (only ~8% of center games). <b>Any ambiguity:</b> the older rule (reveal if “hint 4 lied” and at least one other lie line are alive). <b>Tier-0:</b> always suggests skip.</li>
+      <li><b>Simulated numbers (N=10,000, same seed):</b> Smart EV reveal beats both extremes: center mean 1.17, P(t0) 45.4%, P(≤1) 73.2%, reveal only 7.6% of games — vs old conditional 1.31/25.4%/71.4%/56%, and never reveal 1.47/46.8%/72.7%/0%. Twin Smart EV: mean 1.24, P(t0) 36.9%, reveal 14.2%. Revealing can help when it resolves a genuinely expensive ambiguity, but paying it on “any ambiguity” is usually not worth the tier.</li>
+      <li>Everything is sequential: each guess uses only the hints entered so far. The secret is never used until you type it in at the end for the optional tier check.</li>
+    </ul>
+  </section>
+
+  <footer>Phainon orb helper · tier = floor(|last guess − secret| / 6) + reveal tiers · run locally, no data leaves this page.</footer>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  var MAXN = 1000;
+
+  /* ============================ core logic ============================ */
+
+  function makeMasks(L, R) {
+    var masks = [];
+    for (var j = 0; j < 4; j++) {
+      var m = new Uint8Array(MAXN + 1);
+      for (var s = L; s <= R; s++) m[s] = 1;
+      masks.push(m);
+    }
+    return masks;
+  }
+
+  function cloneMasks(masks) {
+    return masks.map(function (m) { return m.slice(); });
+  }
+
+  function weights(masks) {
+    var w = new Float64Array(MAXN + 1);
+    for (var j = 0; j < 4; j++) {
+      var m = masks[j];
+      for (var s = 1; s <= MAXN; s++) w[s] += m[s];
+    }
+    return w;
+  }
+
+  /* apply a hint to every hypothesis.
+     attempt <= 4: hypothesis j == attempt flips the direction, others follow it.
+     attempt === 5: truthful for all hypotheses.
+     The gap word is always truthful. */
+  function applyHint(masks, attempt, guess, dir, gap) {
+    for (var j = 0; j < 4; j++) {
+      var m = masks[j];
+      var truthDir = (attempt <= 4 && (j + 1) === attempt) ? (dir === 'H' ? 'L' : 'H') : dir;
+      for (var s = 1; s <= MAXN; s++) {
+        if (!m[s]) continue;
+        var ok = truthDir === 'H' ? s > guess : s < guess;
+        if (ok) {
+          var d = Math.abs(s - guess);
+          if (gap === 'bit' && d > 50) ok = false;
+          if (gap === 'lot' && d < 51) ok = false;
+        }
+        if (!ok) m[s] = 0;
+      }
+    }
+    return masks;
+  }
+
+  /* Reveal at hint 4: 'truth' -> hint 4 was not the lie ; 'lie' -> hint 4 was the lie */
+  function applyReveal(masks, result) {
+    if (result === 'truth') {
+      masks[3].fill(0);
+    } else if (result === 'lie') {
+      masks[0].fill(0); masks[1].fill(0); masks[2].fill(0);
+    }
+    return masks;
+  }
+
+  function medianGuess(w) {
+    var total = 0;
+    for (var s = 1; s <= MAXN; s++) total += w[s];
+    if (total <= 0) return 500;
+    var cum = 0;
+    for (var t = 1; t <= MAXN; t++) {
+      cum += w[t];
+      if (cum >= total * 0.5) return t;
+    }
+    return MAXN;
+  }
+
+  function expCost(g, s) {
+    var d = Math.abs(g - s);
+    return d <= 100 ? 0.75 : Math.floor(d / 6);
+  }
+
+  function finalCost(g, s) {
+    return Math.floor(Math.abs(g - s) / 6);
+  }
+
+  /* pick the guess minimizing sum_s w[s] * cost(g, s); ties go to the one closest to the median */
+  function bestGuess(w, med, costFn) {
+    var active = [];
+    for (var s = 1; s <= MAXN; s++) if (w[s] > 0) active.push([s, w[s]]);
+    if (active.length === 0) return med;
+    var bestG = med, bestCost = Infinity, bestTie = Infinity;
+    for (var g = 1; g <= MAXN; g++) {
+      var c = 0;
+      for (var i = 0; i < active.length; i++) c += active[i][1] * costFn(g, active[i][0]);
+      var tie = Math.abs(g - med);
+      if (c < bestCost - 1e-9 || (Math.abs(c - bestCost) <= 1e-9 && tie < bestTie)) {
+        bestCost = c; bestG = g; bestTie = tie;
+      }
+    }
+    return bestG;
+  }
+
+  function expGuess(w, med) { return bestGuess(w, med, expCost); }
+  function finalGuess(w, med) { return bestGuess(w, med, finalCost); }
+
+  function expectedMinCost(w, costFn) {
+    var total = 0;
+    for (var s = 1; s <= MAXN; s++) total += w[s];
+    if (total <= 0) return Infinity;
+    var active = [];
+    for (var s2 = 1; s2 <= MAXN; s2++) if (w[s2] > 0) active.push([s2, w[s2]]);
+    var best = Infinity;
+    for (var g = 1; g <= MAXN; g++) {
+      var c = 0;
+      for (var i = 0; i < active.length; i++) c += active[i][1] * costFn(g, active[i][0]);
+      if (c < best) best = c;
+    }
+    return best / total;
+  }
+
+  /* Reveal advice at hint 4.
+     mode 'ev'   : reveal only when expected tier with reveal (+1) < expected tier without.
+     mode 'cond' : reveal whenever hint-4-lie and another lie line are both alive.
+     mode 'never': always skip (tier-0 priority). */
+  function revealAdvice(masks, mode) {
+    var w = weights(masks);
+    var total = 0;
+    for (var s = 1; s <= MAXN; s++) total += w[s];
+    if (total <= 0) return null;
+    var rest = new Float64Array(MAXN + 1);
+    var m3 = masks[3];
+    var m3Total = 0, restTotal = 0;
+    for (var s2 = 1; s2 <= MAXN; s2++) {
+      rest[s2] = w[s2] - m3[s2];
+      m3Total += m3[s2];
+      restTotal += rest[s2];
+    }
+    var skipEv = expectedMinCost(w, expCost);
+    var truthEv = restTotal > 0 ? expectedMinCost(rest, expCost) : null;
+    var lieEv = m3Total > 0 ? expectedMinCost(m3, expCost) : null;
+    var pLie = m3Total / total;
+    var revEv = 1 + pLie * (lieEv === null ? 0 : lieEv) +
+      (1 - pLie) * (truthEv === null ? 0 : truthEv);
+    var canReveal = m3Total > 0 && restTotal > 0;
+    var suggest = false, reason;
+    if (mode === 'never') {
+      reason = 'Tier-0 mode: skip is suggested — any reveal adds +1 tier and makes tier 0 impossible.';
+    } else if (mode === 'cond') {
+      suggest = canReveal;
+      reason = canReveal
+        ? 'Hint 4 could be the lie and another lie line is alive, so the reveal resolves which.'
+        : 'The lie is already pinned down (or hint 4 cannot be the lie); reveal would only confirm what you know.';
+    } else {
+      if (!canReveal) {
+        reason = 'Reveal would tell you nothing new here — skip.';
+      } else if (revEv + 1e-9 < skipEv) {
+        suggest = true;
+        reason = 'The reveal is expected to save more than the +1 tier it costs.';
+      } else {
+        reason = 'Reveal costs +1 tier and is not expected to save that much here — skip is suggested.';
+      }
+    }
+    return {
+      mode: mode || 'ev', skipEv: skipEv, revEv: revEv, truthEv: truthEv, lieEv: lieEv,
+      pLie: pLie, canReveal: canReveal, suggest: suggest, reason: reason
+    };
+  }
+
+  function intervalsOf(mask) {
+    var out = [], start = null;
+    for (var s = 1; s <= MAXN; s++) {
+      if (mask[s] && start === null) start = s;
+      if (!mask[s] && start !== null) { out.push([start, s - 1]); start = null; }
+    }
+    if (start !== null) out.push([start, MAXN]);
+    return out;
+  }
+
+  if (typeof module !== 'undefined' && module.exports) {
+    module.exports = {
+      makeMasks: makeMasks, cloneMasks: cloneMasks, weights: weights, applyHint: applyHint,
+      applyReveal: applyReveal, medianGuess: medianGuess, expGuess: expGuess,
+      finalGuess: finalGuess, expCost: expCost, finalCost: finalCost, intervalsOf: intervalsOf,
+      expectedMinCost: expectedMinCost, revealAdvice: revealAdvice
+    };
+    return;
+  }
+
+  /* ============================ DOM / UI ============================ */
+
+  var $ = function (id) { return document.getElementById(id); };
+  var el = {
+    winL: $('winL'), winR: $('winR'), startBtn: $('startBtn'), setupErr: $('setupErr'),
+    openerSel: $('openerSel'), revealModeSel: $('revealModeSel'),
+    setup: $('setup'), game: $('game'), padCard: $('padCard'),
+    guessLabel: $('guessLabel'), guessNum: $('guessNum'), guessWhy: $('guessWhy'),
+    actualGuess: $('actualGuess'), hintForm: $('hintForm'), hintTitle: $('hintTitle'),
+    dirSeg: $('dirSeg'), gapSeg: $('gapSeg'),
+    submitHint: $('submitHint'), exactBtn: $('exactBtn'), hintErr: $('hintErr'),
+    revealAsk: $('revealAsk'), revealAdvice: $('revealAdvice'),
+    revTruth: $('revTruth'), revLie: $('revLie'), revSkip: $('revSkip'),
+    orbBox: $('orbBox'), orbYes: $('orbYes'), orbNo: $('orbNo'),
+    overBox: $('overBox'), overTitle: $('overTitle'), overSummary: $('overSummary'),
+    secretRow: $('secretRow'), secretIn: $('secretIn'), tierBtn: $('tierBtn'),
+    tierErr: $('tierErr'), tierOut: $('tierOut'), resetBtn: $('resetBtn'),
+    pad: $('pad'), padSummary: $('padSummary')
+  };
+
+  var G = null;
+  var uiDir = 'H', uiGap = '';
+
+  var CARD_CHANCE = { 0: '100%', 1: '81%', 2: '64%', 3: '52%', 4: '41%', 5: '32%', 6: '26%' };
+
+  function cardChance(tier) {
+    return tier <= 6 ? CARD_CHANCE[tier] : 'forced 4★';
+  }
+
+  function setSeg(container, val) {
+    var btns = container.querySelectorAll('button');
+    for (var i = 0; i < btns.length; i++) btns[i].classList.toggle('active', btns[i].dataset.v === val);
+  }
+
+  function bindSeg(container, setter) {
+    container.addEventListener('click', function (ev) {
+      var b = ev.target.closest ? ev.target.closest('button') : null;
+      if (!b) return;
+      setter(b.dataset.v);
+      setSeg(container, b.dataset.v);
+    });
+  }
+  bindSeg(el.dirSeg, function (v) { uiDir = v; });
+  bindSeg(el.gapSeg, function (v) { uiGap = v; });
+
+  function aliveCount(w) {
+    var n = 0;
+    for (var s = 1; s <= MAXN; s++) if (w[s] > 0) n++;
+    return n;
+  }
+
+  function maskAlive(mask) {
+    for (var s = 1; s <= MAXN; s++) if (mask[s]) return true;
+    return false;
+  }
+
+  function renderPad() {
+    var w = weights(G.masks);
+    var total = 0, alive = 0;
+    for (var s = 1; s <= MAXN; s++) { total += w[s]; if (w[s] > 0) alive++; }
+    var html = '<table class="padtable"><thead><tr><th>Lie was hint</th><th>Secrets</th><th>Intervals</th></tr></thead><tbody>';
+    for (var j = 0; j < 4; j++) {
+      var iv = intervalsOf(G.masks[j]);
+      var cnt = 0;
+      for (var q = 0; q < iv.length; q++) cnt += iv[q][1] - iv[q][0] + 1;
+      html += '<tr class="' + (cnt ? '' : 'dead') + '"><td>Hint ' + (j + 1) + '</td><td>' + cnt + '</td><td>' +
+        (iv.length ? iv.map(function (p) { return p[0] === p[1] ? String(p[0]) : p[0] + '–' + p[1]; }).join(', ') : '—') +
+        '</td></tr>';
+    }
+    html += '</tbody></table>';
+    el.pad.innerHTML = html;
+    el.padSummary.textContent = 'Weight W(s) = how many still-alive lie hypotheses allow secret s. Support: ' +
+      alive + ' numbers, total weight ' + total + '.';
+  }
+
+  function suggestFor(k) {
+    if (k === 1) return Math.floor((G.L + G.R) / 2);
+    if (k === 2 && G.opener === 'twin') return Math.floor((G.L + G.R) / 2) + 1;
+    var w = weights(G.masks);
+    var med = medianGuess(w);
+    if (k === 5) return expGuess(w, med);
+    if (k === 6) return finalGuess(w, med);
+    return med;
+  }
+
+  function renderStep() {
+    var k = G.attempt;
+    var sug = suggestFor(k);
+    G.sug = sug;
+    el.guessLabel.textContent = 'Guess ' + k + (k === 6 ? ' — final (Phainon)' : '');
+    el.guessNum.textContent = sug;
+    el.guessWhy.textContent =
+      k === 1 ? 'Center of the window.' :
+      (k === 2 && G.opener === 'twin') ? 'Twin opener: first guess + 1 (a lie detector).' :
+      k === 5 ? 'Expected-cost pick: within 100 counts as a cheap 6th try (~0.75 tier), farther values pay floor(distance/6).' :
+      k === 6 ? 'Weighted minimizer of expected final tier.' :
+      'Weighted median of the notepad.';
+    el.actualGuess.value = sug;
+    el.hintErr.textContent = '';
+    el.tierErr.textContent = '';
+    el.tierOut.textContent = '';
+    el.revealAsk.classList.add('hidden');
+
+    if (k <= 5) {
+      el.hintForm.classList.remove('hidden');
+      el.overBox.classList.add('hidden');
+      el.orbBox.classList.add('hidden');
+      el.hintTitle.textContent = 'Bot reply for attempt ' + k + (k === 5 ? ' (truthful)' : '');
+    } else {
+      // attempt 6: no hint needed from the player; after guessing, type the secret
+      el.hintForm.classList.add('hidden');
+      el.orbBox.classList.add('hidden');
+      showOver('g6');
+    }
+    renderPad();
+  }
+
+  function showOver(mode) {
+    G.overMode = mode;
+    el.overBox.classList.remove('hidden');
+    el.tierOut.textContent = '';
+    el.tierErr.textContent = '';
+    if (mode === 'g6') {
+      el.overTitle.textContent = 'Guess 6 — final guess';
+      el.overSummary.textContent = 'Make this guess. The game ends after it — enter the secret below to see your tier.';
+      el.secretRow.classList.remove('hidden');
+    } else if (mode === 'orbNo') {
+      el.overTitle.textContent = 'Game over — no 6th attempt';
+      el.overSummary.textContent = 'Your 5th guess was more than 100 away, so the game ended there and that guess is scored. Enter the secret to see your tier.';
+      el.secretRow.classList.remove('hidden');
+    } else if (mode === 'exact') {
+      el.overTitle.textContent = 'Exact hit!';
+      el.overSummary.textContent = 'You guessed the secret on attempt ' + G.attempt + '. Base tier 0.';
+      el.secretRow.classList.add('hidden');
+      G.extra = G.extra || 0;
+      el.tierOut.innerHTML = 'Tier <span class="big">' + G.extra + '</span>' + (G.extra ? ' (includes +1 from reveal)' : '') + ' · cards stay 5★: ' + cardChance(G.extra) + '.';
+    }
+  }
+
+  function onSubmitHint() {
+    if (!G || G.attempt > 5) return;
+    var k = G.attempt;
+    var g = Number(el.actualGuess.value);
+    if (!Number.isInteger(g) || g < 1 || g > 1000) {
+      el.hintErr.textContent = 'Guess must be an integer from 1 to 1000.';
+      return;
+    }
+    var trial = cloneMasks(G.masks);
+    applyHint(trial, k, g, uiDir, uiGap);
+    var w = weights(trial);
+    if (aliveCount(w) === 0) {
+      el.hintErr.textContent = 'No secret/lie placement fits these hints. Check the window or a hint for a typo.';
+      return;
+    }
+    G.masks = trial;
+    G.guesses[k - 1] = g;
+    G.hints[k - 1] = { dir: uiDir, gap: uiGap };
+
+    if (k === 4) {
+      var adv = revealAdvice(G.masks, G.revealMode);
+      G.awaitingReveal = true;
+      el.hintForm.classList.add('hidden');
+      el.revealAsk.classList.remove('hidden');
+      var head = adv && adv.suggest ? 'SUGGESTED: REVEAL' : 'SUGGESTED: SKIP';
+      el.revealAdvice.innerHTML = '<b>' + head + '</b> — ' + (adv ? adv.reason : '') +
+        (adv ? ' Expected tier if skip: ' + adv.skipEv.toFixed(2) + '; if reveal: ' + adv.revEv.toFixed(2) +
+          ' (includes +1). P(hint 4 was the lie) = ' + Math.round(adv.pLie * 100) + '%.' : '') +
+        ' Reveal is still your call; use the buttons to record what you choose.';
+      renderPad();
+      return;
+    }
+
+    if (k === 5) {
+      el.hintForm.classList.add('hidden');
+      el.orbBox.classList.remove('hidden');
+      renderPad();
+      return;
+    }
+    G.attempt = k + 1;
+    renderStep();
+  }
+
+  function finishReveal(result) {
+    if (!G || !G.awaitingReveal) return;
+    if (result !== 'skip') {
+      applyReveal(G.masks, result);
+      G.extra += 1;
+    }
+    G.awaitingReveal = false;
+    el.revealAsk.classList.add('hidden');
+    G.attempt = 5;
+    renderStep();
+  }
+
+  function onExact() {
+    if (!G) return;
+    G.exact = true;
+    G.guesses[G.attempt - 1] = Number(el.actualGuess.value) || G.sug;
+    el.hintForm.classList.add('hidden');
+    el.orbBox.classList.add('hidden');
+    showOver('exact');
+  }
+
+  function showTier() {
+    if (!G || !G.overMode) return;
+    var s = Number(el.secretIn.value);
+    if (!Number.isInteger(s) || s < 1 || s > 1000) {
+      el.tierErr.textContent = 'Secret must be an integer from 1 to 1000.';
+      return;
+    }
+    el.tierErr.textContent = '';
+    var g;
+    if (G.overMode === 'g6') g = Number(el.actualGuess.value);
+    else if (G.overMode === 'orbNo') g = G.guesses[4];
+    else return;
+    if (!Number.isInteger(g) || g < 1 || g > 1000) { el.tierErr.textContent = 'The scored guess is invalid.'; return; }
+    var dist = Math.abs(g - s);
+    var base = Math.floor(dist / 6);
+    var total = base + G.extra;
+    el.tierOut.innerHTML = '|' + g + ' − ' + s + '| = ' + dist + ' → base tier floor(' + dist + '/6) = ' + base +
+      (G.extra ? ' <b>+ ' + G.extra + ' reveal</b>' : '') +
+      ' → <span class="big">Tier ' + total + '</span> · cards stay 5★: ' + cardChance(total) + '.';
+  }
+
+  el.startBtn.addEventListener('click', function () {
+    var L = Number(el.winL.value), R = Number(el.winR.value);
+    el.setupErr.textContent = '';
+    if (!Number.isInteger(L) || !Number.isInteger(R) || L < 1 || R > 1000 || L >= R || (R - L + 1) < 10) {
+      el.setupErr.textContent = 'Enter a valid window: 1 ≤ L < R ≤ 1000 (and width at least 10).';
+      return;
+    }
+    G = {
+      L: L, R: R, masks: makeMasks(L, R), attempt: 1,
+      guesses: [], hints: [], extra: 0, exact: false, overMode: null, sug: null,
+      opener: el.openerSel.value, revealMode: el.revealModeSel.value, awaitingReveal: false
+    };
+    el.setup.classList.add('hidden');
+    el.game.classList.remove('hidden');
+    el.padCard.classList.remove('hidden');
+    el.secretIn.value = '';
+    renderStep();
+  });
+
+  el.submitHint.addEventListener('click', onSubmitHint);
+  el.exactBtn.addEventListener('click', onExact);
+  el.orbYes.addEventListener('click', function () {
+    G.attempt = 6;
+    el.orbBox.classList.add('hidden');
+    renderStep();
+  });
+  el.orbNo.addEventListener('click', function () {
+    el.orbBox.classList.add('hidden');
+    el.hintForm.classList.add('hidden');
+    showOver('orbNo');
+    renderPad();
+  });
+  el.tierBtn.addEventListener('click', showTier);
+  el.revTruth.addEventListener('click', function () { finishReveal('truth'); });
+  el.revLie.addEventListener('click', function () { finishReveal('lie'); });
+  el.revSkip.addEventListener('click', function () { finishReveal('skip'); });
+  el.secretIn.addEventListener('keydown', function (ev) { if (ev.key === 'Enter') showTier(); });
+  el.resetBtn.addEventListener('click', function () {
+    G = null;
+    el.game.classList.add('hidden');
+    el.padCard.classList.add('hidden');
+    el.setup.classList.remove('hidden');
+    el.overBox.classList.add('hidden');
+    el.hintForm.classList.remove('hidden');
+    el.revealAsk.classList.add('hidden');
+  });
+})();
+</script>
+</body>
+</html>

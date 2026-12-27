@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Proximity Drop Toolkit — Phainon Orb Helper &amp; Bot</title>
+<style>
+  :root{
+    --bg:#0b0f17; --card:#141a24; --card2:#10151e; --line:#253040; --txt:#e9eef6; --sub:#93a1b5;
+    --accent:#7c5cff; --accent2:#b39dff; --gold:#ffcc66; --green:#4ade80; --red:#f87171; --blue:#60a5fa;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:radial-gradient(1100px 700px at 15% -10%, #1a2233 0%, #0b0f17 55%) fixed;
+    color:var(--txt);
+    font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+    line-height:1.55;
+  }
+  a{color:var(--accent2)}
+  .wrap{max-width:980px;margin:0 auto;padding:28px 18px 70px}
+  .pd-nav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 26px}
+  .pd-nav a{color:#cbd5e1;text-decoration:none;font-size:13px;font-weight:600;padding:7px 11px;border:1px solid rgba(148,163,184,.28);border-radius:999px;background:rgba(15,23,42,.55);transition:.15s}
+  .pd-nav a:hover{color:#fff;border-color:var(--accent)}
+  .pd-nav a.active{color:#fff;border-color:var(--accent);background:rgba(124,92,255,.18)}
+  .hero{padding:18px 0 8px}
+  .eyebrow{color:var(--gold);font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;margin-bottom:10px}
+  h1{font-size:clamp(34px,6vw,58px);line-height:1.05;margin:0 0 14px;letter-spacing:-.02em}
+  h1 span{background:linear-gradient(90deg,#b39dff,#60a5fa);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .lede{color:var(--sub);font-size:17px;max-width:660px;margin:0 0 22px}
+  .cta{display:flex;flex-wrap:wrap;gap:10px}
+  .btn{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:700;font-size:14.5px;padding:12px 18px;border-radius:11px;border:1px solid var(--line);color:var(--txt);background:#1a2230;transition:.15s}
+  .btn:hover{border-color:var(--accent);color:#fff;transform:translateY(-1px)}
+  .btn.primary{background:linear-gradient(135deg,var(--accent),#5b8cff);border-color:transparent;color:#fff;box-shadow:0 10px 30px rgba(124,92,255,.28)}
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:30px 0 8px}
+  .stat{background:linear-gradient(180deg,var(--card) 0%,var(--card2) 100%);border:1px solid var(--line);border-radius:14px;padding:16px 16px 14px}
+  .stat .num{font-size:26px;font-weight:800;letter-spacing:-.02em}
+  .stat .lbl{color:var(--sub);font-size:12.5px;margin-top:2px}
+  .stat .tag{display:inline-block;margin-top:8px;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--accent2);background:rgba(124,92,255,.12);border:1px solid rgba(124,92,255,.25);border-radius:999px;padding:2px 8px}
+  h2{font-size:21px;margin:38px 0 14px;letter-spacing:-.01em}
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .card{background:linear-gradient(180deg,var(--card) 0%,var(--card2) 100%);border:1px solid var(--line);border-radius:16px;padding:20px 18px 18px;display:flex;flex-direction:column;gap:8px;box-shadow:0 8px 30px rgba(0,0,0,.22)}
+  .card .ico{font-size:22px;line-height:1}
+  .card h3{margin:0;font-size:17px}
+  .card p{margin:0;color:var(--sub);font-size:13.5px;flex:1}
+  .card a.go{font-size:13.5px;font-weight:700;text-decoration:none;color:#fff;margin-top:6px}
+  .card a.go:hover{color:var(--accent2)}
+  .rules{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+  .rule{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:14px 15px;font-size:13.5px;color:var(--sub)}
+  .rule b{color:var(--txt);display:block;margin-bottom:3px;font-size:13.5px}
+  .rule .num{display:inline-flex;width:22px;height:22px;align-items:center;justify-content:center;border-radius:7px;background:rgba(124,92,255,.16);color:var(--accent2);font-size:12px;font-weight:800;margin-right:7px}
+  ol.steps{margin:0;padding-left:22px;color:var(--sub);font-size:14.5px}
+  ol.steps li{margin:8px 0}
+  ol.steps b{color:var(--txt)}
+  footer{margin-top:44px;padding-top:18px;border-top:1px solid var(--line);color:var(--sub);font-size:12.5px;display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between}
+  @media (max-width:760px){
+    .stats,.cards{grid-template-columns:1fr}
+    .rules{grid-template-columns:1fr}
+    .pd-nav a{font-size:12px;padding:6px 9px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="pd-nav">
+    <a href="index.html" class="active">Proximity Drop</a>
+    <a href="helper.html">Orb helper</a>
+    <a href="bot.html">Bot generator</a>
+    <a href="guide.html">Guide</a>
+  </nav>
+
+  <section class="hero">
+    <div class="eyebrow">Phainon Orb · Proximity Drop</div>
+    <h1>Proximity Drop <span>Toolkit</span></h1>
+    <p class="lede">Track the lie, plan every guess, and practise the drop without spending one. Everything runs in your browser — no account, no server, no data leaving this page.</p>
+    <div class="cta">
+      <a class="btn primary" href="helper.html">Open Orb Helper →</a>
+      <a class="btn" href="bot.html">Try Bot Generator</a>
+      <a class="btn" href="guide.html">Read the Strategy Guide</a>
+    </div>
+  </section>
+
+  <div class="stats">
+    <div class="stat">
+      <div class="num">1.17</div>
+      <div class="lbl">average tier · center opener + Smart EV reveal (20,000 simulated games)</div>
+      <span class="tag">Phainon orb</span>
+    </div>
+    <div class="stat">
+      <div class="num">73.2%</div>
+      <div class="lbl">chance of ending at tier 0 or tier 1 with the Smart EV policy</div>
+      <span class="tag">Tier 0–1</span>
+    </div>
+    <div class="stat">
+      <div class="num">7.6%</div>
+      <div class="lbl">of games where paying 10% Fortune for Reveal is actually worth it</div>
+      <span class="tag">Pay only when it helps</span>
+    </div>
+  </div>
+
+  <h2>Three tools</h2>
+  <div class="cards">
+    <div class="card">
+      <div class="ico">🧭</div>
+      <h3>Orb Helper</h3>
+      <p>The live notepad. Enter the window and each bot hint and it keeps every "which hint lied?" branch, then suggests the best next guess — weighted median for attempts 2–4, expected-cost guess for attempt 5, and the final snipe for attempt 6. Includes a Reveal advisor at hint 4.</p>
+      <a class="go" href="helper.html">Open helper →</a>
+    </div>
+    <div class="card">
+      <div class="ico">🎲</div>
+      <h3>Bot Generator</h3>
+      <p>A practice opponent with exactly the same rules: random window, one direction lie, truthful gap words, Reveal option and the Phainon 6th attempt. Use a seed to replay a specific game, or roll random games forever — no Proximity Drop required.</p>
+      <a class="go" href="bot.html">Generate a game →</a>
+    </div>
+    <div class="card">
+      <div class="ico">📘</div>
+      <h3>Strategy Guide</h3>
+      <p>The short version of the deep research: how hints work, why the center opener wins, when Fortune is worth 10%, the effect of the other orbs, and the measured numbers behind each recommendation.</p>
+      <a class="go" href="guide.html">Read the guide →</a>
+    </div>
+  </div>
+
+  <h2>The rules in 20 seconds</h2>
+  <div class="rules">
+    <div class="rule"><b><span class="num">1</span>The window is random</b>A width of 400–600 numbers is picked inside 1–1000; the secret is uniform inside that window.</div>
+    <div class="rule"><b><span class="num">2</span>Five tries, one with a 6th</b>Only the last guess counts. With Phainon, if your 5th guess is within 100 you get a 6th attempt, which becomes the scored guess.</div>
+    <div class="rule"><b><span class="num">3</span>Direction can lie — once</b>Among hints 1–4 exactly one HIGHER/LOWER is flipped. Hints 5 and 6 are always truthful.</div>
+    <div class="rule"><b><span class="num">4</span>Gap words never lie</b>Half of replies add "by a bit" (≤ 50 away) or "by a lot" (51+ away). That word is otherwise always true.</div>
+    <div class="rule"><b><span class="num">5</span>Tier = distance ÷ 6</b>Tier = floor(|last guess − secret| ÷ 6); lower is better. A Reveal costs 10% Fortune after hint 4 = +1 tier.</div>
+    <div class="rule"><b><span class="num">6</span>Better orbs</b>Tighnari: first hint 10% · Phainon: 6th try if G5 within 100 · Cyno: window 300–500 · Eula: 8 numbers per tier instead of 6.</div>
+  </div>
+
+  <h2>Quick playbook</h2>
+  <ol class="steps">
+    <li><b>Open the helper and enter the window.</b> The suggested first guess is the middle of the window.</li>
+    <li><b>After every hint, build the four-line notepad.</b> Each line assumes one of hints 1–4 was the lie. A line that says "hint k lied" reverses hint k's direction; the gap word always applies to every line.</li>
+    <li><b>Guess the weighted middle of what is left</b> for attempts 2–4. If only one line survives, you have found the lie and every other hint is true.</li>
+    <li><b>At hint 4, check the Reveal advice</b> (or pick "Tier-0: never pay" if your only goal is the perfect card tier). Then take the expected-cost 5th guess and, if the orb grants attempt 6, the expected-tier final snipe.</li>
+  </ol>
+
+  <footer>
+    <span>Built for Hexen's Proximity Drop · Phainon orb</span>
+    <span>Offline-friendly · all math runs locally</span>
+  </footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,395 @@
+{
+  "seed": 1685543174,
+  "games": [
+    {
+      "label": "Game 1",
+      "L": 278,
+      "R": 694,
+      "opener": "center",
+      "guesses": [
+        486,
+        383,
+        343,
+        342,
+        317,
+        304
+      ],
+      "hints": [
+        [
+          "L",
+          "lot"
+        ],
+        [
+          "L",
+          ""
+        ],
+        [
+          "H",
+          "bit"
+        ],
+        [
+          "L",
+          "bit"
+        ],
+        [
+          "L",
+          "bit"
+        ]
+      ],
+      "reveal": "TRUTH",
+      "exact_at": null,
+      "orb": true
+    },
+    {
+      "label": "Game 2",
+      "L": 40,
+      "R": 491,
+      "opener": "center",
+      "guesses": [
+        265,
+        282,
+        223,
+        218,
+        216,
+        215
+      ],
+      "hints": [
+        [
+          "H",
+          "bit"
+        ],
+        [
+          "L",
+          "lot"
+        ],
+        [
+          "L",
+          ""
+        ],
+        [
+          "L",
+          "bit"
+        ],
+        [
+          "L",
+          ""
+        ]
+      ],
+      "reveal": null,
+      "exact_at": null,
+      "orb": true
+    },
+    {
+      "label": "Game 3",
+      "L": 121,
+      "R": 650,
+      "opener": "center",
+      "guesses": [
+        385,
+        263,
+        172,
+        166,
+        192,
+        202
+      ],
+      "hints": [
+        [
+          "L",
+          "lot"
+        ],
+        [
+          "L",
+          "lot"
+        ],
+        [
+          "L",
+          "bit"
+        ],
+        [
+          "H",
+          "bit"
+        ],
+        [
+          "H",
+          "bit"
+        ]
+      ],
+      "reveal": "TRUTH",
+      "exact_at": null,
+      "orb": true
+    },
+    {
+      "label": "Game 4",
+      "L": 160,
+      "R": 600,
+      "opener": "center",
+      "guesses": [
+        380,
+        487,
+        474,
+        488,
+        455,
+        445
+      ],
+      "hints": [
+        [
+          "H",
+          "lot"
+        ],
+        [
+          "L",
+          "bit"
+        ],
+        [
+          "H",
+          ""
+        ],
+        [
+          "L",
+          ""
+        ],
+        [
+          "L",
+          ""
+        ]
+      ],
+      "reveal": null,
+      "exact_at": null,
+      "orb": true
+    },
+    {
+      "label": "Game 5",
+      "L": 491,
+      "R": 953,
+      "opener": "center",
+      "guesses": [
+        722,
+        799,
+        684,
+        894,
+        871,
+        882
+      ],
+      "hints": [
+        [
+          "H",
+          ""
+        ],
+        [
+          "L",
+          "lot"
+        ],
+        [
+          "H",
+          "lot"
+        ],
+        [
+          "L",
+          ""
+        ],
+        [
+          "H",
+          ""
+        ]
+      ],
+      "reveal": null,
+      "exact_at": null,
+      "orb": true
+    },
+    {
+      "label": "Game 6",
+      "L": 255,
+      "R": 733,
+      "opener": "center",
+      "guesses": [
+        494,
+        607,
+        399,
+        689,
+        673,
+        681
+      ],
+      "hints": [
+        [
+          "H",
+          "lot"
+        ],
+        [
+          "L",
+          "lot"
+        ],
+        [
+          "H",
+          "lot"
+        ],
+        [
+          "L",
+          ""
+        ],
+        [
+          "H",
+          ""
+        ]
+      ],
+      "reveal": null,
+      "exact_at": null,
+      "orb": true
+    },
+    {
+      "label": "Game 7",
+      "L": 405,
+      "R": 968,
+      "opener": "center",
+      "guesses": [
+        686,
+        781,
+        851,
+        827,
+        910,
+        939
+      ],
+      "hints": [
+        [
+          "H",
+          ""
+        ],
+        [
+          "H",
+          ""
+        ],
+        [
+          "L",
+          ""
+        ],
+        [
+          "H",
+          ""
+        ],
+        [
+          "H",
+          ""
+        ]
+      ],
+      "reveal": "TRUTH",
+      "exact_at": null,
+      "orb": true
+    },
+    {
+      "label": "Game 8",
+      "L": 451,
+      "R": 881,
+      "opener": "center",
+      "guesses": [
+        666,
+        560,
+        602,
+        772,
+        827,
+        854
+      ],
+      "hints": [
+        [
+          "L",
+          "lot"
+        ],
+        [
+          "H",
+          ""
+        ],
+        [
+          "H",
+          ""
+        ],
+        [
+          "H",
+          ""
+        ],
+        [
+          "H",
+          ""
+        ]
+      ],
+      "reveal": "TRUTH",
+      "exact_at": null,
+      "orb": true
+    },
+    {
+      "label": "Game 9",
+      "L": 391,
+      "R": 978,
+      "opener": "center",
+      "guesses": [
+        684,
+        586,
+        660,
+        499,
+        542,
+        564
+      ],
+      "hints": [
+        [
+          "L",
+          ""
+        ],
+        [
+          "H",
+          ""
+        ],
+        [
+          "L",
+          "lot"
+        ],
+        [
+          "H",
+          ""
+        ],
+        [
+          "H",
+          "bit"
+        ]
+      ],
+      "reveal": null,
+      "exact_at": null,
+      "orb": true
+    },
+    {
+      "label": "Game 10",
+      "L": 109,
+      "R": 556,
+      "opener": "center",
+      "guesses": [
+        332,
+        407,
+        293,
+        273,
+        288,
+        280
+      ],
+      "hints": [
+        [
+          "H",
+          ""
+        ],
+        [
+          "L",
+          "lot"
+        ],
+        [
+          "L",
+          "bit"
+        ],
+        [
+          "H",
+          ""
+        ],
+        [
+          "L",
+          "bit"
+        ]
+      ],
+      "reveal": null,
+      "exact_at": null,
+      "orb": true
+    }
+  ]
+}

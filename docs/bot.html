@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Proximity Drop — Bot Generator</title>
+<style>
+  :root{
+    --bg:#0f1116; --card:#181b23; --line:#2a2f3c; --text:#eef1f7; --muted:#9aa4b8;
+    --primary:#6c8cff; --primary2:#8f6cff; --good:#35d07f; --bad:#ff5d6c; --warn:#ffbf47;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);font-family:"Segoe UI",system-ui,-apple-system,sans-serif;line-height:1.5}
+  .wrap{max-width:760px;margin:0 auto;padding:28px 16px 70px}
+  header h1{font-size:26px;margin:0 0 4px;letter-spacing:.2px}
+  header h1 span{background:linear-gradient(90deg,var(--primary),var(--primary2));-webkit-background-clip:text;background-clip:text;color:transparent}
+  header p{margin:0;color:var(--muted);font-size:13.5px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-top:16px}
+  h2{font-size:14px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:0 0 10px}
+  .row{display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap}
+  label{display:flex;flex-direction:column;gap:5px;font-size:12.5px;color:var(--muted)}
+  input,button,select{font:inherit}
+  input[type=number]{width:128px;padding:9px 11px;border-radius:9px;border:1px solid var(--line);background:#11141c;color:var(--text);outline:none}
+  input[type=number]:focus{border-color:var(--primary)}
+  button{cursor:pointer;border:1px solid var(--line);background:#1e2330;color:var(--text);border-radius:9px;padding:10px 16px;font-weight:600;transition:filter .15s,transform .05s}
+  button:hover{filter:brightness(1.15)}
+  button:active{transform:translateY(1px)}
+  button.primary{background:linear-gradient(135deg,var(--primary),var(--primary2));border-color:transparent}
+  button.ghost{background:transparent}
+  button:disabled{opacity:.45;cursor:not-allowed;filter:none}
+  .hint{color:var(--muted);font-size:12.5px;margin:10px 0 0}
+  .windowline{font-size:22px;font-weight:800;margin:2px 0 6px}
+  .windowline b{color:#fff;background:#242a39;padding:1px 8px;border-radius:7px}
+  .status{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--muted);margin-top:8px}
+  .status b{color:var(--text)}
+  .log{margin-top:14px;display:flex;flex-direction:column;gap:7px}
+  .log .empty{color:var(--muted);font-size:13px}
+  .line{background:#11141c;border:1px solid var(--line);border-radius:10px;padding:9px 12px;font-size:14px}
+  .line .k{color:var(--muted);font-size:12px;margin-right:6px}
+  .line .g{font-weight:800}
+  .line .reply{color:var(--text)}
+  .line.reveal{border-color:#4a3d7a;background:#1a1630}
+  .line.good{border-color:#1f5c3a;background:#12261c}
+  .line.bad{border-color:#6b2730;background:#2a1418}
+  .msg{margin-top:12px;font-weight:700}
+  .msg.good{color:var(--good)} .msg.bad{color:var(--bad)} .msg.warn{color:var(--warn)}
+  .end{margin-top:14px;padding:14px;border-radius:12px;background:#11141c;border:1px solid var(--line)}
+  .end .big{font-size:30px;font-weight:900;color:#fff}
+  .end .kv{display:flex;gap:18px;flex-wrap:wrap;margin-top:6px;font-size:13.5px;color:var(--muted)}
+  .end .kv b{color:var(--text)}
+  footer{color:var(--muted);font-size:12px;margin-top:22px;text-align:center}
+  .hidden{display:none!important}
+</style>
+</head>
+<body>
+<div class="wrap">
+<style>
+.pd-nav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+.pd-nav a{color:#cbd5e1;text-decoration:none;font-size:13px;font-weight:600;padding:7px 11px;border:1px solid rgba(148,163,184,.28);border-radius:999px;background:rgba(15,23,42,.55);transition:.15s}
+.pd-nav a:hover{color:#fff;border-color:#7c5cff}
+.pd-nav a.active{color:#fff;border-color:#7c5cff;background:rgba(124,92,255,.18)}
+@media (max-width:560px){.pd-nav a{font-size:12px;padding:6px 9px}}
+</style>
+<nav class="pd-nav">
+  <a href="index.html">Proximity Drop</a>
+  <a href="helper.html">Orb helper</a>
+  <a href="bot.html" class="active">Bot generator</a>
+  <a href="guide.html">Guide</a>
+</nav>
+  <header>
+    <h1>Proximity <span>Drop</span> — Bot Generator</h1>
+    <p>Phainon orb practice · random hidden number · I reply with the hints · no helper strategy inside</p>
+  </header>
+
+  <section class="card">
+    <h2>New game</h2>
+    <div class="row">
+      <label>Seed (optional)
+        <input id="seedIn" type="number" placeholder="random" min="0" max="4294967295">
+      </label>
+      <button id="newBtn" class="primary">New game</button>
+      <button id="randBtn" class="ghost">Random seed</button>
+    </div>
+    <p class="hint">Same seed = same window, secret, lie position and gap words. Secret stays hidden until the game ends.</p>
+  </section>
+
+  <section id="gameCard" class="card hidden">
+    <h2>Game</h2>
+    <div id="windowLine" class="windowline"></div>
+    <div class="status">
+      <span>Seed: <b id="seedOut"></b></span>
+      <span>Attempt: <b id="attemptOut"></b></span>
+      <span>Reveal: <b id="revealOut">not used</b></span>
+    </div>
+    <div id="log" class="log"></div>
+
+    <div id="guessRow" class="row" style="margin-top:14px">
+      <label>Your guess
+        <input id="guessIn" type="number" min="1" max="1000" placeholder="1–1000">
+      </label>
+      <button id="guessBtn" class="primary">Guess</button>
+      <button id="revealBtn" class="ghost hidden">Reveal (10% Fortune = +1 tier)</button>
+      <button id="newBtn2" class="ghost">New game</button>
+    </div>
+    <p id="err" class="msg bad"></p>
+    <p id="msg" class="msg"></p>
+    <div id="endBox" class="end hidden"></div>
+  </section>
+
+  <footer>tier = floor(|scored guess − secret| / 6) + reveal tiers · 5 tries + 6th when G5 is within 100 · one direction lie in hints 1–4</footer>
+</div>
+
+<script>
+(function () {
+  'use strict';
+  var S = null;
+
+  function randSeed() {
+    if (window.crypto && crypto.getRandomValues) {
+      var a = new Uint32Array(1);
+      crypto.getRandomValues(a);
+      return a[0] >>> 0;
+    }
+    return (Math.random() * 4294967296) >>> 0;
+  }
+
+  function mulberry32(a) {
+    return function () {
+      a |= 0; a = (a + 0x6D2B79F5) | 0;
+      var t = Math.imul(a ^ (a >>> 15), 1 | a);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+  function randInt(rng, a, b) { return Math.floor(rng() * (b - a + 1)) + a; }
+  function $(id) { return document.getElementById(id); }
+
+  function newGame(seed) {
+    seed = (seed >>> 0) || 0;
+    var rng = mulberry32(seed);
+    var W = randInt(rng, 400, 600);
+    var L = randInt(rng, 1, 1000 - W + 1);
+    var R = L + W - 1;
+    var secret = randInt(rng, L, R);
+    var lie = randInt(rng, 1, 4);
+    var gaps = [];
+    for (var i = 0; i < 5; i++) gaps.push(rng() < 0.5);
+    S = {
+      seed: seed, L: L, R: R, secret: secret, lie: lie, gaps: gaps,
+      attempt: 1, phase: 'playing', extra: 0, history: [],
+      revealUsed: false, revealResult: null, orb: null, tier: null,
+      exact: false, guesses: []
+    };
+    $('seedIn').value = seed;
+    $('endBox').classList.add('hidden');
+    $('endBox').innerHTML = '';
+    $('msg').textContent = '';
+    $('err').textContent = '';
+    $('guessIn').value = '';
+    $('gameCard').classList.remove('hidden');
+    render();
+    $('guessIn').focus();
+  }
+
+  function render() {
+    var s = S;
+    $('windowLine').innerHTML = 'I am thinking of a number between <b>' + s.L + '</b> and <b>' + s.R + '</b>.';
+    $('seedOut').textContent = s.seed;
+    $('attemptOut').textContent = s.attempt + (s.phase === 'over' ? ' (over)' : ' / 6');
+    $('revealOut').textContent = s.revealUsed ? (s.revealResult + ' (+' + s.extra + ' tier)') : 'not used';
+
+    var log = $('log');
+    log.innerHTML = '';
+    if (s.history.length === 0) {
+      log.innerHTML = '<div class="empty">No guesses yet. You have 5 tries; a 6th is granted if your 5th guess is within 100.</div>';
+    }
+    for (var i = 0; i < s.history.length; i++) {
+      var h = s.history[i];
+      var div = document.createElement('div');
+      div.className = 'line' + (h.kind ? ' ' + h.kind : '');
+      var gap = h.gap || '';
+      div.innerHTML = '<span class="k">Attempt ' + h.k + '</span>' +
+        (h.kind === 'reveal' || h.kind === 'info'
+          ? h.text
+          : '<span class="g">' + h.guess + '</span> → <span class="reply">' +
+            (h.dir || '') + (gap ? ' by ' + gap : '') + '</span>');
+      log.appendChild(div);
+    }
+
+    var over = s.phase === 'over';
+    $('guessBtn').disabled = over;
+    $('guessIn').disabled = over;
+    var canReveal = s.phase === 'reveal' && !s.revealUsed;
+    $('revealBtn').classList.toggle('hidden', !canReveal);
+    $('revealBtn').disabled = !canReveal;
+  }
+
+  function addHistory(obj) { S.history.push(obj); }
+
+  function submitGuess() {
+    if (!S || S.phase === 'over') return;
+    var x = Number($('guessIn').value);
+    $('err').textContent = '';
+    if (!Number.isInteger(x) || x < 1 || x > 1000) {
+      $('err').textContent = 'Enter an integer from 1 to 1000.';
+      return;
+    }
+    var s = S;
+    var k;
+    if (s.phase === 'orb') k = 6;
+    else k = s.attempt;
+    s.guesses.push(x);
+    $('guessIn').value = '';
+
+    if (x === s.secret) {
+      s.exact = true;
+      s.phase = 'over';
+      s.tier = s.extra;
+      addHistory({ k: k, kind: 'good', text: 'Attempt ' + k + ': <span class="g">' + x + '</span> — EXACT HIT! Game over.' });
+      showEnd(x, 0, true);
+      $('msg').className = 'msg good';
+      $('msg').textContent = 'Exact hit on attempt ' + k + '!';
+      render();
+      return;
+    }
+
+    var dist = Math.abs(x - s.secret);
+    var trueDir = s.secret > x ? 'HIGHER' : 'LOWER';
+    if (k <= 4) {
+      var obs = (k === s.lie) ? (trueDir === 'HIGHER' ? 'LOWER' : 'HIGHER') : trueDir;
+      var gap = '';
+      if (s.gaps[k - 1]) gap = dist <= 50 ? 'bit' : 'lot';
+      addHistory({ k: k, guess: x, dir: obs, gap: gap });
+      $('msg').className = 'msg';
+      $('msg').textContent = 'Attempt ' + k + ': the number is ' + obs + (gap ? ' by ' + gap : '') + '.';
+      if (k === 4) {
+        s.phase = 'reveal';
+        s.attempt = 5;
+        $('msg').className = 'msg warn';
+        $('msg').textContent = 'Attempt 4 done. You may use Reveal for 10% Fortune (+1 tier), or just send your 5th guess to skip it.';
+      } else {
+        s.phase = 'playing';
+        s.attempt = k + 1;
+      }
+      render();
+      return;
+    }
+
+    if (k === 5) {
+      var gap5 = '';
+      if (s.gaps[4]) gap5 = dist <= 50 ? 'bit' : 'lot';
+      addHistory({ k: 5, guess: x, dir: trueDir, gap: gap5 });
+      $('msg').className = 'msg';
+      $('msg').textContent = 'Attempt 5: the number is ' + trueDir + (gap5 ? ' by ' + gap5 : '') + '.';
+      if (dist <= 100) {
+        s.orb = true;
+        s.phase = 'orb';
+        s.attempt = 6;
+        addHistory({ k: 5, kind: 'info', text: 'Phainon orb: attempt 6 is <b>GRANTED</b> (your 5th guess is within 100). Send your final guess.' });
+        $('msg').className = 'msg good';
+        $('msg').textContent = 'Phainon orb granted — attempt 6 is yours.';
+        render();
+        $('guessIn').focus();
+      } else {
+        s.orb = false;
+        s.phase = 'over';
+        s.tier = Math.floor(dist / 6) + s.extra;
+        addHistory({ k: 5, kind: 'bad', text: 'No 6th attempt — game over. Your 5th guess is scored.' });
+        showEnd(x, dist, false);
+        $('msg').className = 'msg bad';
+        $('msg').textContent = 'No 6th attempt — game over.';
+        render();
+      }
+      return;
+    }
+
+    // k === 6
+    s.tier = Math.floor(dist / 6) + s.extra;
+    s.orb = true;
+    s.phase = 'over';
+    addHistory({ k: 6, kind: 'info', text: 'Final guess 6: <span class="g">' + x + '</span> — game over.' });
+    showEnd(x, dist, false);
+    $('msg').className = 'msg';
+    $('msg').textContent = 'Final guess recorded.';
+    render();
+  }
+
+  function reveal() {
+    if (!S || S.phase !== 'reveal' || S.revealUsed) return;
+    var s = S;
+    var res = (s.lie === 4) ? 'LIE' : 'TRUTH';
+    s.revealUsed = true;
+    s.revealResult = res;
+    s.extra = 1;
+    s.phase = 'playing';
+    s.attempt = 5;
+    addHistory({ k: 4, kind: 'reveal', text: 'Reveal: hint 4 was ' + (res === 'LIE' ? 'the <b>LIE</b>' : '<b>TRUTHFUL</b>') + ' (+1 tier added).' });
+    $('msg').className = 'msg warn';
+    $('msg').textContent = 'Reveal used (+1 tier). Send your 5th guess.';
+    $('revealBtn').classList.add('hidden');
+    render();
+    $('guessIn').focus();
+  }
+
+  function showEnd(scoredGuess, dist, exact) {
+    var s = S;
+    var base = Math.floor(dist / 6);
+    var total = base + s.extra;
+    s.tier = total;
+    var gaps = s.gaps.map(function (g) { return g ? 'yes' : 'no'; }).join(' / ');
+    var html = '<div class="big">Secret: ' + s.secret + '</div>' +
+      '<div class="kv"><span>Scored guess: <b>' + scoredGuess + '</b></span>' +
+      '<span>Distance: <b>' + dist + '</b></span>' +
+      '<span>Final tier: <b>' + total + '</b>' + (s.extra ? ' (base ' + base + ' + ' + s.extra + ' reveal)' : '') + '</span>' +
+      '<span>Orb: <b>' + (s.orb ? 'granted' : 'not granted') + '</b></span>' +
+      '<span>Lie was hint: <b>' + s.lie + '</b></span></div>' +
+      '<div class="kv"><span>Reveal used: <b>' + (s.revealUsed ? s.revealResult + ' (+1)' : 'no') + '</b></span>' +
+      '<span>Guesses: <b>' + s.guesses.join(', ') + '</b></span></div>' +
+      '<div class="kv"><span>Gap coin flips (attempts 1–5): <b>' + gaps + '</b></span></div>';
+    $('endBox').innerHTML = html;
+    $('endBox').classList.remove('hidden');
+  }
+
+  $('newBtn').addEventListener('click', function () {
+    var v = $('seedIn').value.trim();
+    var seed = v === '' ? randSeed() : (Number(v) >>> 0);
+    newGame(seed);
+  });
+  $('randBtn').addEventListener('click', function () { newGame(randSeed()); });
+  $('newBtn2').addEventListener('click', function () { newGame($('seedIn').value.trim() === '' ? randSeed() : (Number($('seedIn').value) >>> 0)); });
+  $('guessBtn').addEventListener('click', submitGuess);
+  $('revealBtn').addEventListener('click', reveal);
+  $('guessIn').addEventListener('keydown', function (ev) { if (ev.key === 'Enter') submitGuess(); });
+})();
+</script>
+</body>
+</html>
